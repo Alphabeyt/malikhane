@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREUS CYBER | Dijital Çözüm Merkezi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#060608',
+                            900: '#09090b',
+                            850: '#0e0e12',
+                            800: '#121215',
+                            700: '#1c1c21',
+                        },
+                        gold: {
+                            100: '#FBF5DC',
+                            200: '#F3E5AB',
+                            300: '#E6C767',
+                            400: '#D4AF37',
+                            500: '#B59225',
+                            600: '#8F7117',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.25)',
+                        'gold-glow-strong': '0 0 35px -3px rgba(212, 175, 55, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 35%),
+                radial-gradient(circle at 85% 40%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+        }
+
+        /* Özel Altın Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA821C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #E6C767 0%, #D4AF37 50%, #B59225 100%);
+        }
+
+        .glass-card {
+            background: rgba(18, 18, 21, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-400 selection:text-obsidian-950">
+
+    <!-- Bildirim Toast Kutusu (alert() yerine) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Üst Navigasyon Barı -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-md border-b border-gold-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-obsidian-950 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-wider gold-gradient-text block leading-none">AUREUS CYBER</span>
+                        <span class="text-[11px] font-mono tracking-widest text-zinc-400 uppercase">Dijital Çözüm Merkezi</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#cozum-rehberi" class="hover:text-gold-300 transition-colors">Çözüm Rehberi</a>
+                    <a href="#teshis-araci" class="hover:text-gold-300 transition-colors">Hızlı Teşhis</a>
+                    <a href="#topluluk-panosu" class="hover:text-gold-300 transition-colors">Topluluk Panosu</a>
+                </nav>
+
+                <!-- Sistem Durumu & Aksiyon -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-800 border border-gold-400/25 text-xs text-zinc-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Sistem Durumu: <strong class="text-gold-300 font-semibold">Aktif</strong></span>
+                    </div>
+                    <a href="#yeni-sorun" class="px-4 py-2.5 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-sm hover:brightness-110 transition-all shadow-gold-glow flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Sorun Bildir</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 1. HERO SECTION -->
+        <section class="relative py-16 sm:py-24 overflow-hidden cyber-grid border-b border-gold-400/15">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-200 text-xs font-mono uppercase tracking-wider mb-6">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Sanal Alem & Teknik Destek Ekosistemi</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Sanal Alemdeki Sorunlarınıza <br class="hidden sm:block" />
+                    <span class="gold-gradient-text">Altın Standartta Çözümler</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-zinc-400 mb-10 leading-relaxed">
+                    Yazılım hatalarından siber güvenliğe, yapay zeka prompt optimizasyonundan oyun performansına kadar dijital dünyadaki tüm engelleri saniyeler içinde aşın.
+                </p>
+
+                <!-- Hızlı Arama Barı -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <div class="relative flex items-center bg-obsidian-800/90 border border-gold-400/40 rounded-2xl p-2 shadow-gold-glow focus-within:border-gold-300 transition-all">
+                        <i data-lucide="search" class="w-5 h-5 text-gold-400 ml-3 shrink-0"></i>
+                        <input 
+                            type="text" 
+                            id="hero-search-input"
+                            placeholder="Örn: Discord ses sorunu, FPS düşüşü, hesap güvenliği, hata kodu..." 
+                            class="w-full bg-transparent border-none focus:outline-none text-white placeholder-zinc-500 px-4 py-2.5 text-sm sm:text-base"
+                        >
+                        <button 
+                            onclick="triggerHeroSearch()"
+                            class="px-5 py-2.5 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-sm shrink-0 hover:brightness-110 transition-all"
+                        >
+                            Çözüm Ara
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CTA Butonları & İstatistikler -->
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+                    <a href="#teshis-araci" class="px-6 py-3.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-200 border border-gold-400/40 font-semibold text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="cpu" class="w-4 h-4 text-gold-400"></i>
+                        <span>Akıllı Sorun Teşhisini Başlat</span>
+                    </a>
+                    <a href="#yeni-sorun" class="px-6 py-3.5 rounded-xl bg-transparent hover:bg-gold-400/10 text-zinc-300 hover:text-white border border-zinc-700 font-semibold text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="message-square-plus" class="w-4 h-4 text-gold-400"></i>
+                        <span>Sorun Bildir / Topluluğa Sor</span>
+                    </a>
+                </div>
+
+                <!-- Özet Metrikler -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-6 border-t border-zinc-800/80">
+                    <div class="p-3">
+                        <div class="text-2xl font-bold gold-gradient-text font-mono">1,420+</div>
+                        <div class="text-xs text-zinc-400 mt-1">Çözülen Dijital Vaka</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="text-2xl font-bold gold-gradient-text font-mono">%99.4</div>
+                        <div class="text-xs text-zinc-400 mt-1">Başarılı Onarım Oranı</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="text-2xl font-bold gold-gradient-text font-mono">&lt; 2 Dk</div>
+                        <div class="text-xs text-zinc-400 mt-1">Hızlı Teşhis Süresi</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="text-2xl font-bold gold-gradient-text font-mono">7/24</div>
+                        <div class="text-xs text-zinc-400 mt-1">Kesintisiz Bilgi Bankası</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SORUN ÇÖZÜM REHBERİ (BİLGİ BANKASI) -->
+        <section id="cozum-rehberi" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-gold-400 block mb-2">// BİLGİ BANKASI</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Sorun Çözüm Rehberi</h2>
+                    <p class="text-zinc-400 text-sm mt-1">Adım adım doğrulanmış teknik çözümleri incelemek için bir karta tıklayın.</p>
+                </div>
+
+                <!-- Kategori Filtre Butonları -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button data-cat="Tümü" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-gold-400 text-obsidian-950 transition-all">Tümü</button>
+                    <button data-cat="Yapay Zeka & Prompt" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-zinc-300 border border-zinc-800 hover:border-gold-400/40 transition-all">Yapay Zeka & Prompt</button>
+                    <button data-cat="Siber Güvenlik & Hesap" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-zinc-300 border border-zinc-800 hover:border-gold-400/40 transition-all">Siber Güvenlik & Hesap</button>
+                    <button data-cat="Yazılım & Web Hataları" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-zinc-300 border border-zinc-800 hover:border-gold-400/40 transition-all">Yazılım & Web Hataları</button>
+                    <button data-cat="Oyun & Discord Sistemleri" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-zinc-300 border border-zinc-800 hover:border-gold-400/40 transition-all">Oyun & Discord</button>
+                    <button data-cat="Performans & Optimizasyon" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-zinc-300 border border-zinc-800 hover:border-gold-400/40 transition-all">Performans</button>
+                </div>
+            </div>
+
+            <!-- Rehber Kartları Grid -->
+            <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JS tarafından doldurulacak -->
+            </div>
+
+            <!-- Sonuç Bulunamadı Mesajı -->
+            <div id="no-guides-found" class="hidden text-center py-12 glass-card rounded-2xl">
+                <i data-lucide="search-x" class="w-12 h-12 text-gold-400 mx-auto mb-3 opacity-80"></i>
+                <h3 class="text-lg font-semibold text-white">Aramanızla eşleşen hazır rehber bulunamadı</h3>
+                <p class="text-zinc-400 text-sm mt-1 mb-4">Aşağıdaki Akıllı Teşhis Aracını kullanabilir veya sorununuzu topluluğa iletebilirsiniz.</p>
+                <a href="#yeni-sorun" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-xs">
+                    Yeni Sorun Oluştur
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. INTERAKTİF HIZLI SORUN TEŞHİS ARACI -->
+        <section id="teshis-araci" class="py-16 sm:py-20 bg-obsidian-850/70 border-y border-gold-400/15">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-gold-400 block mb-2">// ETKİLEŞİMLİ SİHİRBAZ</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Hızlı Sorun Teşhis Aracı</h2>
+                    <p class="text-zinc-400 text-sm mt-2">Sorununuzu seçin, sistem size özel adım adım onarım kontrol listesi oluştursun.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-gold-glow">
+                    <!-- Adım Göstergesi -->
+                    <div class="flex items-center justify-between mb-8 pb-4 border-b border-zinc-800">
+                        <div class="flex items-center gap-2">
+                            <span id="step-badge-1" class="w-7 h-7 rounded-full gold-gradient-bg text-obsidian-950 font-bold text-xs flex items-center justify-center">1</span>
+                            <span class="text-xs sm:text-sm font-medium text-white">Kategori</span>
+                        </div>
+                        <div class="h-px bg-zinc-800 flex-grow mx-3"></div>
+                        <div class="flex items-center gap-2">
+                            <span id="step-badge-2" class="w-7 h-7 rounded-full bg-obsidian-700 text-zinc-400 font-bold text-xs flex items-center justify-center">2</span>
+                            <span class="text-xs sm:text-sm font-medium text-zinc-400" id="step-label-2">Belirti Seçimi</span>
+                        </div>
+                        <div class="h-px bg-zinc-800 flex-grow mx-3"></div>
+                        <div class="flex items-center gap-2">
+                            <span id="step-badge-3" class="w-7 h-7 rounded-full bg-obsidian-700 text-zinc-400 font-bold text-xs flex items-center justify-center">3</span>
+                            <span class="text-xs sm:text-sm font-medium text-zinc-400" id="step-label-3">Çözüm Reçetesi</span>
+                        </div>
+                    </div>
+
+                    <!-- ADIM 1: Ana Sorun Alanı -->
+                    <div id="diag-step-1">
+                        <h3 class="text-base font-semibold text-gold-200 mb-4">Hangi alanda teknik bir problem yaşıyorsunuz?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="selectDiagCategory('security')" class="p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400 text-left transition-all group flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-gold-400/10 text-gold-400 group-hover:bg-gold-400 group-hover:text-obsidian-950 transition-colors">
+                                    <i data-lucide="lock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">Hesap Çalınması / Güvenlik</div>
+                                    <div class="text-xs text-zinc-400 mt-1">Şüpheli giriş, 2FA sorunları, phishing veya veri sızıntısı</div>
+                                </div>
+                            </button>
+
+                            <button onclick="selectDiagCategory('performance')" class="p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400 text-left transition-all group flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-gold-400/10 text-gold-400 group-hover:bg-gold-400 group-hover:text-obsidian-950 transition-colors">
+                                    <i data-lucide="gauge" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">Yavaşlama / FPS Düşüşü</div>
+                                    <div class="text-xs text-zinc-400 mt-1">Sistem donması, yüksek ping, RAM/CPU darboğazı</div>
+                                </div>
+                            </button>
+
+                            <button onclick="selectDiagCategory('software')" class="p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400 text-left transition-all group flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-gold-400/10 text-gold-400 group-hover:bg-gold-400 group-hover:text-obsidian-950 transition-colors">
+                                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">Yazılım / Hata Kodu</div>
+                                    <div class="text-xs text-zinc-400 mt-1">DLL eksikliği, 404/500 web hataları, uygulama çökmesi</div>
+                                </div>
+                            </button>
+
+                            <button onclick="selectDiagCategory('ai')" class="p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400 text-left transition-all group flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-gold-400/10 text-gold-400 group-hover:bg-gold-400 group-hover:text-obsidian-950 transition-colors">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">Yapay Zeka / Görsel Kalite</div>
+                                    <div class="text-xs text-zinc-400 mt-1">Halüsinasyon yanıtlar, bozuk görsel üretimi, API limitleri</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ADIM 2: Belirti Seçimi -->
+                    <div id="diag-step-2" class="hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-gold-200">Karşılaştığınız tam belirtiyi seçin:</h3>
+                            <button onclick="resetDiag()" class="text-xs text-zinc-400 hover:text-gold-300 flex items-center gap-1">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Geri Dön
+                            </button>
+                        </div>
+                        <div id="diag-symptoms-list" class="space-y-3">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+
+                    <!-- ADIM 3: Etkileşimli Kontrol Listesi -->
+                    <div id="diag-step-3" class="hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-mono text-gold-400 uppercase">Özel Onarım Protokolü</span>
+                                <h3 id="diag-result-title" class="text-lg font-bold text-white"></h3>
+                            </div>
+                            <button onclick="resetDiag()" class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-zinc-700 hover:border-gold-400 text-xs text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Yeni Teşhis
+                            </button>
+                        </div>
+
+                        <!-- İlerleme Çubuğu -->
+                        <div class="mb-5">
+                            <div class="flex justify-between text-xs text-zinc-400 mb-1.5">
+                                <span>Onarım İlerlemesi</span>
+                                <span id="diag-progress-text" class="font-mono text-gold-300">0% Tamamlandı</span>
+                            </div>
+                            <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-zinc-800">
+                                <div id="diag-progress-bar" class="h-full gold-gradient-bg transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div id="diag-checklist" class="space-y-3">
+                            <!-- Etkileşimli checkbox adımları -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. YENİ SORUN GÖNDER & TOPLULUK ÇÖZÜM PANOSU -->
+        <section id="topluluk-panosu" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Sol Kolon: Yeni Sorun Gönder Formu -->
+                <div id="yeni-sorun" class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 lg:sticky lg:top-28">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-gold-400/15 border border-gold-400/30 text-gold-400">
+                            <i data-lucide="life-buoy" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Yeni Sorun Gönder</h2>
+                            <p class="text-xs text-zinc-400">Çözüm bulamadığınız vakayı panoya ekleyin.</p>
+                        </div>
+                    </div>
+
+                    <form id="ticket-form" class="space-y-4 mt-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">Sorun Başlığı *</label>
+                            <input 
+                                type="text" 
+                                id="ticket-title" 
+                                required
+                                placeholder="Örn: Windows 11 güncellemesi sonrası Wi-Fi kopuyor"
+                                class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-gold-400 focus:outline-none text-sm text-white placeholder-zinc-600"
+                            >
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">Kategori</label>
+                                <select id="ticket-category" class="w-full px-3.5 py-3 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-gold-400 focus:outline-none text-sm text-white">
+                                    <option value="Yazılım & Web Hataları">Yazılım & Web Hataları</option>
+                                    <option value="Siber Güvenlik & Hesap">Siber Güvenlik & Hesap</option>
+                                    <option value="Yapay Zeka & Prompt">Yapay Zeka & Prompt</option>
+                                    <option value="Oyun & Discord Sistemleri">Oyun & Discord Sistemleri</option>
+                                    <option value="Performans & Optimizasyon">Performans & Optimizasyon</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">Aciliyet Seviyesi</label>
+                                <select id="ticket-urgency" class="w-full px-3.5 py-3 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-gold-400 focus:outline-none text-sm text-white">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Yüksek">Yüksek Öncelik</option>
+                                    <option value="Kritik">Kritik / Acil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">Sorun Detayı & Hata Mesajı *</label>
+                            <textarea 
+                                id="ticket-desc" 
+                                rows="4" 
+                                required
+                                placeholder="Denediğiniz adımları ve karşılaştığınız hatayı kısaca açıklayın..."
+                                class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-gold-400 focus:outline-none text-sm text-white placeholder-zinc-600 resize-none"
+                            ></textarea>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full py-3.5 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-sm hover:brightness-110 transition-all shadow-gold-glow flex items-center justify-center gap-2"
+                        >
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Panoya Yayınla ve Destek İste</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sağ Kolon: Canlı Topluluk Çözüm Panosu -->
+                <div class="lg:col-span-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-gold-400 block mb-1">// CANLI DESTEK AKIŞI</span>
+                            <h2 class="text-2xl font-bold text-white">Topluluk Çözüm Panosu</h2>
+                        </div>
+                        <span id="ticket-count-badge" class="px-3 py-1 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 text-xs font-mono">
+                            3 Aktif Vaka
+                        </span>
+                    </div>
+
+                    <div id="community-board" class="space-y-5">
+                        <!-- Dinamik Topluluk Soruları Buraya Gelecek -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="bg-obsidian-950 border-t border-gold-400/20 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg gold-gradient-bg flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-obsidian-950"></i>
+                    </div>
+                    <div>
+                        <span class="text-base font-bold gold-gradient-text tracking-wider">AUREUS CYBER</span>
+                        <p class="text-xs text-zinc-500">Sanal Alem Teknik Destek & Bilgi Platformu</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-obsidian-900 border border-gold-400/25 text-xs text-zinc-300">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Sistem Durumu: <strong class="text-gold-300">Aktif - 7/24 Dijital Destek</strong></span>
+                </div>
+
+                <div class="text-xs text-zinc-500">
+                    &copy; 2026 AUREUS CYBER. Tüm hakları saklıdır.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- REHBER DETAY MODALI -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-obsidian-800 border border-gold-400/40 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-gold-glow-strong relative">
+            <button onclick="closeGuideModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-obsidian-900 text-zinc-400 hover:text-gold-300 border border-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modal-category-badge" class="inline-block px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-xs font-mono mb-3"></div>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-2"></h3>
+            <p id="modal-summary" class="text-sm text-zinc-400 mb-6 pb-4 border-b border-zinc-800"></p>
+
+            <h4 class="text-xs font-mono uppercase tracking-wider text-gold-400 mb-4">Adım Adım Çözüm Protokolü:</h4>
+            <div id="modal-steps" class="space-y-4 mb-6">
+                <!-- Adımlar JS ile dolacak -->
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-zinc-800">
+                <span class="text-xs text-zinc-400">Bu rehber sorununuzu çözdü mü?</span>
+                <div class="flex gap-2">
+                    <button onclick="markGuideHelpful()" class="px-4 py-2 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-xs flex items-center gap-1.5 hover:brightness-110">
+                        <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> Evet, Çözüldü
+                    </button>
+                    <button onclick="closeGuideModal()" class="px-4 py-2 rounded-xl bg-obsidian-900 text-zinc-300 border border-zinc-700 text-xs">
+                        Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- VERİ SETLERİ ---
+        const knowledgeBase = [
+            {
+                id: 1,
+                category: "Yapay Zeka & Prompt",
+                title: "Yapay Zeka Halüsinasyonlarını ve Hatalı Kod Çıktılarını Önleme",
+                summary: "LLM modellerinin yanlış bilgi üretmesini engellemek ve net sonuç almak için altın prompt teknikleri.",
+                readTime: "3 Dk Okuma",
+                difficulty: "Kolay",
+                icon: "sparkles",
+                steps: [
+                    "Modele net bir rol atayın: 'Sen kıdemli bir siber güvenlik ve yazılım mimarısısın' gibi sınırlar çizin.",
+                    "Bağlam ve kısıtlama ekleyin: 'Emin olmadığın bilgileri tahmin etme, yalnızca doğrulanmış kaynakları kullan' komutunu verin.",
+                    "Adım adım düşünmesini isteyin (Chain-of-Thought): Karmaşık sorunlarda 'Önce problemi analiz et, sonra adım adım çöz' ifadesini kullanın.",
+                    "Çıktı formatını sabitleyin: İstenen yanıtı JSON, madde işaretleri veya belirli bir kod bloğu standartında talep edin."
+                ]
+            },
+            {
+                id: 2,
+                category: "Siber Güvenlik & Hesap",
+                title: "Ele Geçirilen Sosyal Medya veya Oyun Hesabını Kurtarma",
+                summary: "E-posta ve şifresi değiştirilen hesapları geri alma ve cihazı zararlı yazılımlardan temizleme rehberi.",
+                readTime: "5 Dk Okuma",
+                difficulty: "Kritik",
+                icon: "shield-alert",
+                steps: [
+                    "Öncelikle farklı ve temiz bir cihazdan (telefonunuzdan) ana e-posta adresinizin şifresini değiştirin.",
+                    "Tarayıcıda kayıtlı tüm aktif oturumları sonlandırın ve şüpheli tarayıcı eklentilerini kaldırın.",
+                    "İlgili platformun 'Hesabım Başkasının Eline Geçti' formunu kullanarak ilk kayıt e-postası ve fatura/satın alma makbuzlarıyla kimlik doğrulaması yapın.",
+                    "Hesap kurtarıldıktan hemen sonra SMS yerine Uygulama Tabanlı (Authenticator) 2FA doğrulamasını aktif edin."
+                ]
+            },
+            {
+                id: 3,
+                category: "Yazılım & Web Hataları",
+                title: "CORS, 502 Bad Gateway ve API Bağlantı Hatalarını Giderme",
+                summary: "Web geliştirme ve sunucu entegrasyonlarında sık karşılaşılan bağlantı kesintilerinin hızlı çözümü.",
+                readTime: "4 Dk Okuma",
+                difficulty: "Orta",
+                icon: "code-2",
+                steps: [
+                    "Tarayıcı geliştirici konsolunu (F12 -> Network) açarak hatanın istemci mi yoksa sunucu kaynaklı mı olduğunu doğrulayın.",
+                    "CORS hatası alıyorsanız backend sunucusunda 'Access-Control-Allow-Origin' başlığının doğru domain adresine izin verdiğinden emin olun.",
+                    "502/504 hatalarında DNS önbelleğini temizleyin (ipconfig /flushdns) ve sunucu proxy (Nginx/Cloudflare) zaman aşımı ayarlarını kontrol edin.",
+                    "API anahtarınızın (API Key) kota limitinin dolmadığını ve ortam değişkenlerinde (.env) boşluk karakteri olmadığını test edin."
+                ]
+            },
+            {
+                id: 4,
+                category: "Oyun & Discord Sistemleri",
+                title: "Discord RTC Bağlanıyor Hatası ve Ses Kesilmeleri Çözümü",
+                summary: "Ses kanallarında bağlantı döngüsüne girme ve yüksek gecikme sorunlarını kalıcı olarak düzeltin.",
+                readTime: "2 Dk Okuma",
+                difficulty: "Kolay",
+                icon: "headphones",
+                steps: [
+                    "Discord Ayarlar > Ses ve Görüntü sekmesine girin ve en alttaki 'Ses Ayarlarını Sıfırla' butonuna tıklayın.",
+                    "Aynı menüde 'Hizmet Kalitesi Yüksek Paket Önceliğini Etkinleştir' (QoS) seçeneğini kapatıp tekrar deneyin.",
+                    "Sunucu yöneticisiyseniz ses kanalı ayarlarından Sunucu Bölgesini 'Otomatik' yerine 'Rotterdam' veya 'Frankfurt' olarak sabitleyin.",
+                    "VPN veya GoodbyeDPI gibi ağ araçları kullanıyorsanız Discord'u bölünmüş tünelleme (Split Tunneling) listesine ekleyin."
+                ]
+            },
+            {
+                id: 5,
+                category: "Performans & Optimizasyon",
+                title: "Oyunlarda Ani FPS Drop ve Mikro Takılma (Stuttering) Onarımı",
+                summary: "Yüksek donanıma rağmen yaşanan anlık kare hızı düşüşlerini engelleyen sistem optimizasyonları.",
+                readTime: "4 Dk Okuma",
+                difficulty: "Orta",
+                icon: "zap",
+                steps: [
+                    "Ekran kartı sürücüsünü DDU (Display Driver Uninstaller) ile güvenli modda kaldırıp en güncel WHQL sürümünü temiz kurulumla yükleyin.",
+                    "Windows Ayarları > Sistem > Ekran > Grafik Ayarları yolundan 'Donanım Hızlandırmalı GPU Zamanlaması' seçeneğini test edin.",
+                    "Arka planda çalışan tarayıcı donanım hızlandırmasını ve gereksiz başlangıç uygulamalarını Görev Yöneticisi'nden devre dışı bırakın.",
+                    "Güç planını 'Yüksek Performans' moduna alın ve disklerde en az %15 boş alan bulunduğundan emin olun."
+                ]
+            },
+            {
+                id: 6,
+                category: "Siber Güvenlik & Hesap",
+                title: "Discord Token Grabber ve Zararlı Dosya Tespiti",
+                summary: "Şüpheli bir .exe veya arşiv dosyası açtıktan sonra uygulanması gereken acil müdahale adımları.",
+                readTime: "3 Dk Okuma",
+                difficulty: "Kritik",
+                icon: "shield-check",
+                steps: [
+                    "Bilgisayarın internet bağlantısını (Wi-Fi / Ethernet kablosu) anında kesin.",
+                    "Başka bir cihazdan Discord, e-posta ve kripto/banka hesaplarınızın şifrelerini değiştirin (Şifre değişimi eski token'ı geçersiz kılar).",
+                    "Windows Defender Çevrimdışı Tarama veya Malwarebytes ile tam sistem taraması başlatın.",
+                    "AppData/Local ve AppData/Roaming klasörlerindeki tanımadığınız başlangıç klasörü girdilerini temizleyin."
+                ]
+            }
+        ];
+
+        // Akıllı Teşhis Verileri
+        const diagnosticData = {
+            security: {
+                symptoms: [
+                    {
+                        id: "sec-1",
+                        label: "Hesabımdan bilgim dışında mesajlar/linkler paylaşılıyor",
+                        title: "Yetkisiz Erişim & Token Sızıntısı Protokolü",
+                        steps: [
+                            "İlgili uygulamanın şifresini hemen değiştirin (Bu işlem aktif oturum anahtarını sıfırlar).",
+                            "Ayarlar > Yetkili Uygulamalar (Authorized Apps) sekmesinden tanımadığınız tüm bot ve üçüncü taraf izinlerini kaldırın.",
+                            "Tarayıcı çerezlerini temizleyin ve kayıtlı şifreleri dışa aktarıp güvenli bir parola yöneticisine taşıyın.",
+                            "İki Aşamalı Doğrulamayı (2FA) aktif edip yedek kurtarma kodlarını çevrimdışı bir ortama kaydedin."
+                        ]
+                    },
+                    {
+                        id: "sec-2",
+                        label: "Şüpheli bir dosya indirdim veya sahte bir linke tıkladım",
+                        title: "Zararlı Yazılım Karantina ve Temizlik Adımları",
+                        steps: [
+                            "Bilgisayarın ağ bağlantısını geçici olarak kapatın.",
+                            "Görev Yöneticisi > Başlangıç sekmesinden bilmediğiniz yazılımları devre dışı bırakın.",
+                            "Güvenilir bir anti-malware aracıyla tam sistem taraması gerçekleştirin.",
+                            "Temizlik sonrası tüm kritik hesap şifrelerinizi yenileyin."
+                        ]
+                    }
+                ]
+            },
+            performance: {
+                symptoms: [
+                    {
+                        id: "perf-1",
+                        label: "Oyunlarda yüksek FPS almama rağmen anlık donmalar (Drop) oluyor",
+                        title: "Mikro Takılma (Stuttering) Giderme Reçetesi",
+                        steps: [
+                            "Arka planda açık olan Discord, Chrome gibi uygulamalarda 'Donanım İvmesi' (Hardware Acceleration) ayarını kapatın.",
+                            "Görev Yöneticisi'nden disk ve RAM kullanımının %95 üzerine çıkıp çıkmadığını kontrol edin.",
+                            "Oyun içi gölgelendirici önbelleğini (Shader Cache) temizleyip oyunu yeniden başlatın.",
+                            "Sistem sıcaklıklarını kontrol edin; işlemci 90°C üzerindeyse termal kısma (throttling) yaşanıyor olabilir."
+                        ]
+                    },
+                    {
+                        id: "perf-2",
+                        label: "İnternet hızım iyi ama oyunlarda/yayınlarda Ping yükseliyor",
+                        title: "Ağ Gecikmesi (Ping & Packet Loss) Optimizasyonu",
+                        steps: [
+                            "Mümkünse Wi-Fi yerine CAT6 Ethernet kablosu ile doğrudan modeme bağlanın.",
+                            "Komut İstemi'ni (CMD) yönetici olarak açıp sırasıyla 'ipconfig /flushdns' ve 'netsh winsock reset' komutlarını çalıştırın.",
+                            "Arka planda Windows Update, Steam veya bulut yedekleme indirmelerinin duraklatıldığından emin olun.",
+                            "Modemi 30 saniye kapalı tutup yeniden başlatarak yeni IP rotası alın."
+                        ]
+                    }
+                ]
+            },
+            software: {
+                symptoms: [
+                    {
+                        id: "soft-1",
+                        label: "Uygulama açılırken 'VCRUNTIME140.dll / MSVCP140.dll eksik' hatası veriyor",
+                        title: "Eksik Sistem Kütüphanesi Onarımı",
+                        steps: [
+                            "İnternetten tekil DLL dosyaları indirmekten kesinlikle kaçının (Güvenlik riski taşır).",
+                            "Microsoft resmi sitesinden 'Visual C++ Redistributable All-in-One' (x86 ve x64) paketlerini kurun.",
+                            "Kurulum tamamlandıktan sonra bilgisayarınızı yeniden başlatın.",
+                            "Sorun devam ederse CMD üzerinden 'sfc /scannow' komutuyla bozuk sistem dosyalarını onarın."
+                        ]
+                    },
+                    {
+                        id: "soft-2",
+                        label: "Web sitesi veya yerel proje '404 Not Found / 500 Server Error' veriyor",
+                        title: "Web & Sunucu Hata Ayıklama Adımları",
+                        steps: [
+                            "Sayfayı önbelleksiz yenileyin (Ctrl + Shift + R) veya Gizli Sekme ile test edin.",
+                            "500 hatası alıyorsanız sunucu hata günlüklerini (Error Logs) kontrol edip son yapılan kod değişikliğini geri alın.",
+                            "404 hatası için dosya yollarının büyük/küçük harf duyarlılığına (Linux sunucularda kritiktir) dikkat edin.",
+                            "SSL sertifikası ve alan adı DNS yönlendirmelerinin aktif olduğunu doğrulayın."
+                        ]
+                    }
+                ]
+            },
+            ai: {
+                symptoms: [
+                    {
+                        id: "ai-1",
+                        label: "Yapay zeka istediğim cevabı vermiyor, konudan sapıyor",
+                        title: "Prompt Mühendisliği Kalibrasyon Listesi",
+                        steps: [
+                            "Uzun sohbet geçmişi modelin kafasını karıştırabilir; 'Yeni Sohbet' başlatarak temiz bir bağlam açın.",
+                            "İsteğinizi 3 parçaya bölün: [Rol] + [Görev] + [İstenmeyen Şeyler].",
+                            "Modele 1 veya 2 adet örnek girdi-çıktı (Few-Shot Prompting) göstererek formatı öğretin.",
+                            "Karmaşık görevleri tek seferde istemek yerine alt adımlara bölerek ilerleyin."
+                        ]
+                    },
+                    {
+                        id: "ai-2",
+                        label: "AI görsel üretiminde eller, yazılar veya detaylar bozuk çıkıyor",
+                        title: "Görsel Üretim Kalite Artırma Protokolü",
+                        steps: [
+                            "Negatif prompt alanına 'blurry, deformed hands, extra fingers, distorted text, low quality' ifadelerini ekleyin.",
+                            "Görseldeki metinleri tırnak işareti içinde yazın (Örn: neon sign saying \"AUREUS\").",
+                            "Işık ve kamera açısı terimleri ekleyin (cinematic lighting, 8k resolution, sharp focus).",
+                            "Gerekirse üretilen görseli 'Upscale' veya 'Inpaint' aracıyla bölgesel olarak düzeltin."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Başlangıç Topluluk Panosu Verileri
+        let communityTickets = [
+            {
+                id: 101,
+                title: "Docker konteyneri ayağa kalkarken 'Port 3000 already in use' hatası alıyorum",
+                category: "Yazılım & Web Hataları",
+                urgency: "Yüksek",
+                desc: "Projeyi yeniden başlattım ama arka planda eski süreç asılı kalmış görünüyor. Windows ortamında bu portu nasıl temizleyebilirim?",
+                author: "Kaan_Dev",
+                time: "14 dk önce",
+                upvotes: 18,
+                upvoted: false,
+                solved: true,
+                replies: [
+                    {
+                        author: "AureusMod",
+                        role: "Uzman",
+                        text: "PowerShell'i yönetici açıp 'netstat -ano | findstr :3000' yazarak PID numarasını bulun, ardından 'taskkill /PID <numara> /F' komutuyla süreci sonlandırabilirsiniz."
+                    }
+                ]
+            },
+            {
+                id: 102,
+                title: "Midjourney & Flux ile siyah-altın logoda net tipografi nasıl alınır?",
+                category: "Yapay Zeka & Prompt",
+                urgency: "Normal",
+                desc: "3D metalik altın harfler oluştururken harflerin sırası karışıyor. Hangi anahtar kelimeleri kullanmalıyım?",
+                author: "VortexArt",
+                time: "42 dk önce",
+                upvotes: 11,
+                upvoted: false,
+                solved: false,
+                replies: []
+            },
+            {
+                id: 103,
+                title: "Discord hesabım giriş yaparken sürekli doğrulama döngüsüne giriyor",
+                category: "Siber Güvenlik & Hesap",
+                urgency: "Kritik",
+                desc: "Şifremi doğru girmeme rağmen e-posta onayından sonra tekrar giriş ekranına atıyor.",
+                author: "ShadowByte",
+                time: "1 saat önce",
+                upvotes: 24,
+                upvoted: false,
+                solved: true,
+                replies: [
+                    {
+                        author: "CyberGuard",
+                        role: "Topluluk",
+                        text: "Tarayıcıdaki veya masaüstü uygulamasındaki LocalStorage önbelleğini temizleyin (Ctrl+Shift+I -> Application -> Clear Storage). VPN açıksa kapatıp deneyin."
+                    }
+                ]
+            }
+        ];
+
+        // --- UYGULAMA BAŞLATMA ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderGuides('Tümü', '');
+            renderCommunityBoard();
+            setupCategoryButtons();
+            setupTicketForm();
+
+            // Enter tuşu ile hero arama
+            document.getElementById('hero-search-input').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    triggerHeroSearch();
+                } else {
+                    const activeCat = document.querySelector('.cat-btn.active')?.dataset.cat || 'Tümü';
+                    renderGuides(activeCat, e.target.value);
+                }
+            });
+        });
+
+        // Toast Mesaj Gösterici
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-obsidian-800 border border-gold-400/50 text-white text-sm shadow-gold-glow transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // --- 1. HERO ARAMA ---
+        function triggerHeroSearch() {
+            const query = document.getElementById('hero-search-input').value.trim();
+            const guideSection = document.getElementById('cozum-rehberi');
+            guideSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Kategori filtresini 'Tümü' yap
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-gold-400', 'text-obsidian-950');
+                btn.classList.add('bg-obsidian-800', 'text-zinc-300');
+                if (btn.dataset.cat === 'Tümü') {
+                    btn.classList.add('active', 'bg-gold-400', 'text-obsidian-950');
+                    btn.classList.remove('bg-obsidian-800', 'text-zinc-300');
+                }
+            });
+
+            renderGuides('Tümü', query);
+            if (query) {
+                showToast(`"${query}" için çözüm rehberleri filtrelendi.`);
+            }
+        }
+
+        // --- 2. REHBER KARTLARI & MODAL ---
+        function setupCategoryButtons() {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-gold-400', 'text-obsidian-950');
+                        b.classList.add('bg-obsidian-800', 'text-zinc-300');
+                    });
+                    btn.classList.add('active', 'bg-gold-400', 'text-obsidian-950');
+                    btn.classList.remove('bg-obsidian-800', 'text-zinc-300');
+
+                    const searchVal = document.getElementById('hero-search-input').value;
+                    renderGuides(btn.dataset.cat, searchVal);
+                });
+            });
+        }
+
+        function renderGuides(category, searchQuery) {
+            const grid = document.getElementById('guides-grid');
+            const emptyState = document.getElementById('no-guides-found');
+            const q = searchQuery.toLowerCase();
+
+            const filtered = knowledgeBase.filter(item => {
+                const matchCat = category === 'Tümü' || item.category === category;
+                const matchText = !q || 
+                    item.title.toLowerCase().includes(q) || 
+                    item.summary.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    item.steps.some(s => s.toLowerCase().includes(q));
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article onclick="openGuideModal(${item.id})" class="glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-400/10 border border-gold-400/25 text-gold-300 text-[11px] font-mono">
+                                ${item.category}
+                            </span>
+                            <span class="text-xs text-zinc-500 font-mono">${item.readTime}</span>
+                        </div>
+                        <div class="flex items-start gap-3 mb-3">
+                            <div class="p-2 rounded-xl bg-obsidian-950 border border-gold-400/20 text-gold-400 shrink-0 mt-0.5 group-hover:border-gold-400 transition-colors">
+                                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white group-hover:text-gold-300 transition-colors leading-snug">
+                                ${item.title}
+                            </h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                            ${item.summary}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+                        <span class="text-zinc-400">Seviye: <strong class="text-zinc-200">${item.difficulty}</strong></span>
+                        <span class="text-gold-400 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Çözümü İncele <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openGuideModal(id) {
+            const item = knowledgeBase.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-category-badge').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-summary').textContent = item.summary;
+
+            const stepsHtml = item.steps.map((step, idx) => `
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-obsidian-900 border border-zinc-800">
+                    <span class="w-6 h-6 rounded-full gold-gradient-bg text-obsidian-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        ${idx + 1}
+                    </span>
+                    <p class="text-sm text-zinc-200 leading-relaxed">${step}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-steps').innerHTML = stepsHtml;
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function markGuideHelpful() {
+            closeGuideModal();
+            showToast("Geri bildiriminiz için teşekkürler! Çözüm faydalı olarak işaretlendi.");
+        }
+
+        // --- 3. AKILLI SORUN TEŞHİS ARACI ---
+        let currentDiagCat = null;
+
+        function selectDiagCategory(catKey) {
+            currentDiagCat = catKey;
+            const data = diagnosticData[catKey];
+            if (!data) return;
+
+            document.getElementById('diag-step-1').classList.add('hidden');
+            document.getElementById('diag-step-2').classList.remove('hidden');
+            document.getElementById('diag-step-3').classList.add('hidden');
+
+            // Step Badge Güncelle
+            const b2 = document.getElementById('step-badge-2');
+            b2.className = "w-7 h-7 rounded-full gold-gradient-bg text-obsidian-950 font-bold text-xs flex items-center justify-center";
+            document.getElementById('step-label-2').className = "text-xs sm:text-sm font-medium text-white";
+
+            const list = document.getElementById('diag-symptoms-list');
+            list.innerHTML = data.symptoms.map((sym, index) => `
+                <button onclick="selectDiagSymptom(${index})" class="w-full p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400 text-left flex items-center justify-between gap-4 transition-all group">
+                    <span class="text-sm font-medium text-zinc-200 group-hover:text-gold-200">${sym.label}</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gold-400 shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectDiagSymptom(symIndex) {
+            const symptom = diagnosticData[currentDiagCat].symptoms[symIndex];
+            if (!symptom) return;
+
+            document.getElementById('diag-step-2').classList.add('hidden');
+            document.getElementById('diag-step-3').classList.remove('hidden');
+
+            const b3 = document.getElementById('step-badge-3');
+            b3.className = "w-7 h-7 rounded-full gold-gradient-bg text-obsidian-950 font-bold text-xs flex items-center justify-center";
+            document.getElementById('step-label-3').className = "text-xs sm:text-sm font-medium text-white";
+
+            document.getElementById('diag-result-title').textContent = symptom.title;
+            
+            const checklist = document.getElementById('diag-checklist');
+            checklist.innerHTML = symptom.steps.map((step, i) => `
+                <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400/50 cursor-pointer transition-all select-none">
+                    <input type="checkbox" onchange="updateDiagProgress()" class="diag-check mt-1 w-4 h-4 accent-[#D4AF37] rounded cursor-pointer">
+                    <span class="text-sm text-zinc-200 leading-relaxed transition-all">${step}</span>
+                </label>
+            `).join('');
+
+            updateDiagProgress();
+        }
+
+        function updateDiagProgress() {
+            const checks = document.querySelectorAll('.diag-check');
+            const total = checks.length;
+            let checkedCount = 0;
+
+            checks.forEach(chk => {
+                const textSpan = chk.nextElementSibling;
+                if (chk.checked) {
+                    checkedCount++;
+                    textSpan.classList.add('line-through', 'text-zinc-500');
+                } else {
+                    textSpan.classList.remove('line-through', 'text-zinc-500');
+                }
+            });
+
+            const percent = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+            document.getElementById('diag-progress-bar').style.width = `${percent}%`;
+            document.getElementById('diag-progress-text').textContent = `${percent}% Tamamlandı`;
+
+            if (percent === 100 && total > 0) {
+                showToast("Tebrikler! Tüm onarım adımlarını tamamladınız.");
+            }
+        }
+
+        function resetDiag() {
+            document.getElementById('diag-step-1').classList.remove('hidden');
+            document.getElementById('diag-step-2').classList.add('hidden');
+            document.getElementById('diag-step-3').classList.add('hidden');
+
+            document.getElementById('step-badge-2').className = "w-7 h-7 rounded-full bg-obsidian-700 text-zinc-400 font-bold text-xs flex items-center justify-center";
+            document.getElementById('step-label-2').className = "text-xs sm:text-sm font-medium text-zinc-400";
+            document.getElementById('step-badge-3').className = "w-7 h-7 rounded-full bg-obsidian-700 text-zinc-400 font-bold text-xs flex items-center justify-center";
+            document.getElementById('step-label-3').className = "text-xs sm:text-sm font-medium text-zinc-400";
+        }
+
+        // --- 4. TOPLULUK PANOSU & YENİ SORUN GÖNDERME ---
+        function setupTicketForm() {
+            const form = document.getElementById('ticket-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const title = document.getElementById('ticket-title').value.trim();
+                const category = document.getElementById('ticket-category').value;
+                const urgency = document.getElementById('ticket-urgency').value;
+                const desc = document.getElementById('ticket-desc').value.trim();
+
+                if (!title || !desc) return;
+
+                const newTicket = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    urgency,
+                    desc,
+                    author: "Misafir_Üye",
+                    time: "Az önce",
+                    upvotes: 1,
+                    upvoted: true,
+                    solved: false,
+                    replies: []
+                };
+
+                communityTickets.unshift(newTicket);
+                form.reset();
+                renderCommunityBoard();
+                showToast("Sorununuz Topluluk Çözüm Panosuna eklendi!");
+            });
+        }
+
+        function getUrgencyBadge(urgency) {
+            if (urgency === 'Kritik') {
+                return `<span class="px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/40 text-red-300 text-[11px] font-semibold">Kritik</span>`;
+            }
+            if (urgency === 'Yüksek') {
+                return `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-semibold">Yüksek</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-[11px] font-semibold">Normal</span>`;
+        }
+
+        function renderCommunityBoard() {
+            const board = document.getElementById('community-board');
+            document.getElementById('ticket-count-badge').textContent = `${communityTickets.length} Aktif Vaka`;
+
+            board.innerHTML = communityTickets.map(ticket => `
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-gold-400/10 border border-gold-400/25 text-gold-300 text-[11px] font-mono">
+                                ${ticket.category}
+                            </span>
+                            ${getUrgencyBadge(ticket.urgency)}
+                            ${ticket.solved ? `
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold flex items-center gap-1">
+                                    <i data-lucide="check-circle" class="w-3 h-3"></i> Çözüldü
+                                </span>
+                            ` : ''}
+                        </div>
+                        <span class="text-xs text-zinc-500">@${ticket.author} • ${ticket.time}</span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">${escapeHtml(ticket.title)}</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">${escapeHtml(ticket.desc)}</p>
+
+                    <!-- Yanıtlar Bölümü -->
+                    ${ticket.replies.length > 0 ? `
+                        <div class="space-y-2.5 mb-4 pl-3 border-l-2 border-gold-400/40">
+                            ${ticket.replies.map(r => `
+                                <div class="p-3 rounded-xl bg-obsidian-950/90 border border-zinc-800/80">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="text-xs font-bold text-gold-300">@${escapeHtml(r.author)}</span>
+                                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-gold-400/15 text-gold-200 font-mono">${r.role}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-300">${escapeHtml(r.text)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <!-- Alt Aksiyonlar & Yanıt Ekleme -->
+                    <div class="pt-3 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleUpvote(${ticket.id})" class="px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${ticket.upvoted ? 'bg-gold-400/20 border-gold-400 text-gold-300' : 'bg-obsidian-900 border-zinc-800 text-zinc-400 hover:border-gold-400/40'}">
+                                <i data-lucide="arrow-big-up" class="w-4 h-4"></i>
+                                <span>${ticket.upvotes} Destek</span>
+                            </button>
+                            <button onclick="toggleReplyBox(${ticket.id})" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-zinc-800 hover:border-gold-400/40 text-xs text-zinc-300 flex items-center gap-1.5 transition-all">
+                                <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-gold-400"></i>
+                                <span>Çözüm Öner (${ticket.replies.length})</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gizli Yanıt Formu -->
+                    <div id="reply-box-${ticket.id}" class="hidden mt-3 pt-3 border-t border-zinc-800/60">
+                        <div class="flex gap-2">
+                            <input 
+                                type="text" 
+                                id="reply-input-${ticket.id}" 
+                                placeholder="Çözüm önerinizi yazın..."
+                                class="flex-grow px-3.5 py-2 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-gold-400 focus:outline-none text-xs sm:text-sm text-white"
+                            >
+                            <button onclick="submitReply(${ticket.id})" class="px-4 py-2 rounded-xl gold-gradient-bg text-obsidian-950 font-bold text-xs shrink-0 hover:brightness-110">
+                                Gönder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleUpvote(id) {
+            const ticket = communityTickets.find(t => t.id === id);
+            if (!ticket) return;
+            ticket.upvoted = !ticket.upvoted;
+            ticket.upvotes += ticket.upvoted ? 1 : -1;
+            renderCommunityBoard();
+        }
+
+        function toggleReplyBox(id) {
+            const box = document.getElementById(`reply-box-${id}`);
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) {
+                    document.getElementById(`reply-input-${id}`).focus();
+                }
+            }
+        }
+
+        function submitReply(id) {
+            const input = document.getElementById(`reply-input-${id}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const ticket = communityTickets.find(t => t.id === id);
+            if (!ticket) return;
+
+            ticket.replies.push({
+                author: "Çözüm_Ortağı",
+                role: "Destek",
+                text
+            });
+            ticket.solved = true;
+
+            renderCommunityBoard();
+            showToast("Çözüm öneriniz vakaya eklendi!");
+        }
+
+        // XSS Koruması
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
